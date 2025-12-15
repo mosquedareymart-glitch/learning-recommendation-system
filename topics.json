@@ -1,0 +1,27 @@
+{
+  "HTML & CSS Basics": {
+    "overview": "Learn how to build and style websites from scratch.",
+    "topics": [
+      "HTML elements and structure",
+      "CSS styling and layouts",
+      "Flexbox and Grid",
+      "Forms and inputs",
+      "Responsive design"
+    ],
+    "outcomes": "Build responsive and modern websites",
+    "practice": "Create a personal portfolio website"
+  },
+
+  "Introduction to JavaScript": {
+    "overview": "Make websites interactive using JavaScript.",
+    "topics": [
+      "Variables and data types",
+      "Functions",
+      "Events",
+      "DOM manipulation",
+      "Basic debugging"
+    ],
+    "outcomes": "Create interactive web pages",
+    "practice": "Build a calculator or to-do app"
+  }
+}

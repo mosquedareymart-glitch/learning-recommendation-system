@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Recommendation System</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:20px; }
+.container { max-width:900px; margin:auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+h1, h2 { text-align:center; }
+.section { margin-top:30px; }
+label { display:block; margin:10px 0 5px; }
+input, select, button { width:100%; padding:10px; margin-bottom:10px; box-sizing:border-box; }
+button { background:#007bff; color:#fff; border:none; cursor:pointer; border-radius:4px; font-size:16px; }
+button:hover { background:#0056b3; }
+.result { background:#eef; padding:15px; border-radius:5px; margin-top:20px; }
+.course { padding:10px; background:#f9f9f9; margin:6px 0; border-left:5px solid #007bff; cursor:pointer; }
+.course:hover { background:#e6f0ff; }
+.details { background:#fff; border:1px solid #ccc; padding:15px; margin-top:15px; border-radius:6px; }
+ul { margin-left:20px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Learning Recommendation System</h1>
+<p style="text-align:center;">HTML + JavaScript (Click a topic to view full details)</p>
+
+<div class="section">
+<h2>Student Profile</h2>
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Skill Level</label>
+<select id="level">
+  <option value="beginner">Beginner</option>
+  <option value="intermediate">Intermediate</option>
+  <option value="advanced">Advanced</option>
+</select>
+
+<label>Interest Area</label>
+<select id="interest">
+  <option value="programming">Programming</option>
+  <option value="design">Design</option>
+  <option value="data">Data Science</option>
+  <option value="business">Business</option>
+</select>
+
+<button onclick="recommend()">Get Learning Recommendations</button>
+</div>
+
+<div class="section">
+<h2>Recommended Topics</h2>
+<div id="output" class="result"></div>
+<div id="details" class="details" style="display:none;"></div>
+</div>
+</div>
+
+<script>
+// ONLINE TOPIC SOURCE (can be hosted on GitHub Pages / server)
+let topicDetails = {};
+
+async function loadTopics() {
+  try {
+    const res = await fetch('topics.json'); // online JSON file
+    topicDetails = await res.json();
+  } catch (e) {
+    console.error('Failed to load topics', e);
+  }
+}
+
+loadTopics();
+
+const courses = {
+  programming: {
+    beginner: ['HTML & CSS Basics','Introduction to JavaScript','Programming Fundamentals'],
+    intermediate: ['JavaScript DOM Manipulation','PHP Basics','Object-Oriented Programming'],
+    advanced: ['Full Stack Web Development','API Development','System Architecture']
+  },
+  design: {
+    beginner: ['Design Principles','UI Design Fundamentals','Canva Basics'],
+    intermediate: ['Figma UI Design','UX Research','Responsive Design'],
+    advanced: ['Product Design','Design Systems','Advanced UX Strategy']
+  },
+  data: {
+    beginner: ['Data Basics','Excel for Data Analysis','Introduction to Statistics'],
+    intermediate: ['Python for Data Analysis','SQL Fundamentals','Data Visualization'],
+    advanced: ['Machine Learning','Big Data Analytics','AI Fundamentals']
+  },
+  business: {
+    beginner: ['Business Fundamentals','Entrepreneurship Basics','Marketing 101'],
+    intermediate: ['Project Management','Digital Marketing','Financial Analysis'],
+    advanced: ['Business Strategy','Leadership & Management','Startup Scaling']
+  }
+};
+
+function recommend() {
+  const name = document.getElementById('name').value.trim();
+  const level = document.getElementById('level').value;
+  const interest = document.getElementById('interest').value;
+  const output = document.getElementById('output');
+  const details = document.getElementById('details');
+
+  if(!name) { alert('Please enter your name'); return; }
+
+  details.style.display = 'none';
+  const list = courses[interest][level];
+
+  let html = `<strong>Hello, ${name}!</strong><br><br>`;
+  html += `Click a topic to see full details:<br><br>`;
+
+  list.forEach(topic => {
+    html += `<div class="course" onclick="showDetails('${topic}')">${topic}</div>`;
+  });
+
+  output.innerHTML = html;
+}
+
+function showDetails(topic) {
+  const details = document.getElementById('details');
+  const data = topicDetails[topic];
+
+  if(!data) {
+    details.innerHTML = `<h3>${topic}</h3><p>Topic details are loading or not available.</p>`;
+  } else {
+    let html = `<h3>${topic}</h3>`;
+    html += `<p><b>Overview:</b> ${data.overview}</p>`;
+    html += `<b>What you need to know:</b><ul>`;
+    data.topics.forEach(t => html += `<li>${t}</li>`);
+    html += `</ul>`;
+    html += `<p><b>Outcome:</b> ${data.outcomes}</p>`;
+    html += `<p><b>Recommended Practice:</b> ${data.practice}</p>`;
+    details.innerHTML = html;
+  }
+
+  details.style.display = 'block';
+  details.scrollIntoView({ behavior: 'smooth' });
+}</h3><p>No detailed data available yet.</p>`;
+  } else {
+    let html = `<h3>${topic}</h3>`;
+    html += `<p><b>Overview:</b> ${data.overview}</p>`;
+    html += `<b>What you will learn:</b><ul>`;
+    data.topics.forEach(t => html += `<li>${t}</li>`);
+    html += `</ul>`;
+    html += `<p><b>Learning Outcome:</b> ${data.outcomes}</p>`;
+    details.innerHTML = html;
+  }
+
+  details.style.display = 'block';
+  details.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
